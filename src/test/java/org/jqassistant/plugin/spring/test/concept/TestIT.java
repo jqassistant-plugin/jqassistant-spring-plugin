@@ -22,6 +22,7 @@ import org.jqassistant.plugin.spring.test.set.test.spring_boot.SpringBootTestCla
 import org.jqassistant.plugin.spring.test.set.test.spring_boot.SpringBootTestClassWithNestedTestsAndWithoutTestMethod;
 import org.jqassistant.plugin.spring.test.set.test.spring_boot.SpringBootTestClassWithoutNestedTestsAndWithTestMethod;
 import org.jqassistant.plugin.spring.test.set.test.spring_boot.SpringBootTestClassWithoutNestedTestsAndWithoutTestMethod;
+import org.jqassistant.plugin.spring.test.set.test.spring_boot.LegacySpringDataJpaTestClass;
 import org.jqassistant.plugin.spring.test.set.test.spring_boot.SpringDataJpaTestClass;
 import org.jqassistant.plugin.spring.test.set.test.spring_boot.SpringJUnitWebConfigTestClass;
 import org.junit.jupiter.api.Test;
@@ -194,6 +195,17 @@ public class TestIT extends AbstractSpringIT {
         assertThat(result.getStatus()).isEqualTo(SUCCESS);
         assertThat(result.getRows().size()).isEqualTo(1);
         assertThat((TypeDescriptor) result.getRows().get(0).getColumns().get("SpringTest").getValue()).is(typeDescriptor(SpringDataJpaTestClass.class));
+        store.commitTransaction();
+    }
+
+    @Test
+    void legacySpringDataJpaTestClass() throws RuleException {
+        scanClasses(LegacySpringDataJpaTestClass.class);
+        Result<Concept> result = applyConcept("spring-test:TestClass");
+        store.beginTransaction();
+        assertThat(result.getStatus()).isEqualTo(SUCCESS);
+        assertThat(result.getRows().size()).isEqualTo(1);
+        assertThat((TypeDescriptor) result.getRows().get(0).getColumns().get("SpringTest").getValue()).is(typeDescriptor(LegacySpringDataJpaTestClass.class));
         store.commitTransaction();
     }
 

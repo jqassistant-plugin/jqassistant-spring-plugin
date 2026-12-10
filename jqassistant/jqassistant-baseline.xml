@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<jqassistant-baseline xmlns="http://schema.jqassistant.org/baseline/v2.4">
+    <constraint id="jqassistant-plugin-package:PackagesMustHaveGroupIdPrefix">
+        <row key="48981ab024b5efe392e93c5a2308474e13ee57a4149644f3dffb47a9e542f85c">
+            <column name="ArtifactId">jqassistant-spring-plugin</column>
+            <column name="GroupId">org.jqassistant.plugin</column>
+            <column name="TypesInPackage">1</column>
+            <column name="invalidPackage">org.springframework.boot.test.autoconfigure.orm.jpa</column>
+        </row>
+        <row key="536b94f176043ac604a77cd19ec7d8811068e63b56dcbb93d15337a12811b0fc">
+            <column name="ArtifactId">jqassistant-spring-plugin</column>
+            <column name="GroupId">org.jqassistant.plugin</column>
+            <column name="TypesInPackage">1</column>
+            <column name="invalidPackage">org.springframework.security.config.annotation.web.servlet.configuration</column>
+        </row>
+    </constraint>
+</jqassistant-baseline>

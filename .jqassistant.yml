@@ -3,3 +3,10 @@ jqassistant:
     properties:
       maven3.dependencies.scan: true
       maven3.dependencies.includes: org.springframework*:*:*
+  analyze:
+    baseline:
+      # Accepts the test stand-ins for Spring annotations which are no longer provided by the Spring versions used for testing
+      # (see src/test/java/org/springframework).
+      enabled: true
+      include-constraints:
+        - jqassistant-plugin-package:PackagesMustHaveGroupIdPrefix
