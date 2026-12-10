@@ -5,7 +5,7 @@ import com.buschmais.jqassistant.core.report.api.model.Row;
 import com.buschmais.jqassistant.core.rule.api.model.Constraint;
 import com.buschmais.jqassistant.plugin.common.api.model.DependsOnDescriptor;
 import com.buschmais.jqassistant.plugin.common.api.model.TestDescriptor;
-import com.buschmais.jqassistant.plugin.java.api.model.JavaClassesDirectoryDescriptor;
+import com.buschmais.jqassistant.plugin.java.api.model.JavaArtifactFileDescriptor;
 import com.buschmais.jqassistant.plugin.java.api.model.MethodDescriptor;
 import com.buschmais.jqassistant.plugin.java.api.model.TypeDescriptor;
 import com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT;
@@ -76,9 +76,8 @@ class InjectablesMustNotBeInstatiatedIT extends AbstractJavaPluginIT {
     @Test
     void testClasses() throws Exception {
         store.beginTransaction();
-        JavaClassesDirectoryDescriptor jar = getArtifactDescriptor("a");
-        jar.setType("jar");
-        JavaClassesDirectoryDescriptor testJar = getArtifactDescriptor("b");
+        JavaArtifactFileDescriptor jar = resolveArtifact("a");
+        JavaArtifactFileDescriptor testJar = resolveArtifact("b");
         store.create(testJar, DependsOnDescriptor.class, jar);
         store.addDescriptorType(testJar, TestDescriptor.class);
         store.commitTransaction();

@@ -16,7 +16,6 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static com.buschmais.jqassistant.core.report.api.model.Result.Status.SUCCESS;
-import static com.buschmais.jqassistant.core.report.api.model.Result.Status.WARNING;
 import static com.buschmais.jqassistant.plugin.java.test.matcher.TypeDescriptorMatcher.typeDescriptor;
 import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.CoreMatchers.hasItem;
@@ -47,7 +46,7 @@ class ComponentIT extends AbstractSpringIT {
     @Test
     void controller() throws Exception {
         scanClasses(Service.class);
-        assertThat(applyConcept("spring-component:Controller").getStatus(), equalTo(WARNING));
+        assertThat(applyConcept("spring-component:Controller").getVerificationResult().isSuccess(), equalTo(false));
         clearConcepts();
         scanClasses(Controller.class, ControllerWithTransitiveCustomAnnotation.class, TransitiveCustomControllerAnnotation.class,
             ControllerWithCustomAnnotation.class, CustomControllerAnnotation.class);
@@ -64,7 +63,7 @@ class ComponentIT extends AbstractSpringIT {
     @Test
     void service() throws Exception {
         scanClasses(AnnotatedRepository.class);
-        assertThat(applyConcept("spring-component:Service").getStatus(), equalTo(WARNING));
+        assertThat(applyConcept("spring-component:Service").getVerificationResult().isSuccess(), equalTo(false));
         clearConcepts();
         scanClasses(Service.class, ServiceWithTransitiveCustomAnnotation.class, TransitiveCustomServiceAnnotation.class,
             ServiceWithCustomAnnotation.class, CustomServiceAnnotation.class);

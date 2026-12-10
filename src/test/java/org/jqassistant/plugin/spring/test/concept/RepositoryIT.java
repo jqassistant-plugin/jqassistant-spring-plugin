@@ -6,7 +6,6 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static com.buschmais.jqassistant.core.report.api.model.Result.Status.SUCCESS;
-import static com.buschmais.jqassistant.core.report.api.model.Result.Status.WARNING;
 import static com.buschmais.jqassistant.plugin.java.test.matcher.TypeDescriptorMatcher.typeDescriptor;
 import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.CoreMatchers.hasItem;
@@ -17,7 +16,7 @@ class RepositoryIT extends AbstractSpringIT {
     @Test
     void annotatedRepository() throws Exception {
         scanClasses(ImplementedRepository.class);
-        assertThat(applyConcept("spring-data:AnnotatedRepository").getStatus(), equalTo(WARNING));
+        assertThat(applyConcept("spring-data:AnnotatedRepository").getVerificationResult().isSuccess(), equalTo(false));
         clearConcepts();
         scanClasses(AnnotatedRepository.class, RepositoryWithCustomAnnotation.class,
             RepositoryWithTransitiveCustomAnnotation.class, CustomRepositoryAnnotation.class,
@@ -36,7 +35,7 @@ class RepositoryIT extends AbstractSpringIT {
     @Test
     void implementedRepository() throws Exception {
         scanClasses(AnnotatedRepository.class);
-        assertThat(applyConcept("spring-data:ImplementedRepository").getStatus(), equalTo(WARNING));
+        assertThat(applyConcept("spring-data:ImplementedRepository").getVerificationResult().isSuccess(), equalTo(false));
         clearConcepts();
         scanClasses(ImplementedRepository.class);
         assertThat(applyConcept("spring-data:ImplementedRepository").getStatus(), equalTo(SUCCESS));

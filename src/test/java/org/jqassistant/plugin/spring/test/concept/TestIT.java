@@ -37,7 +37,6 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import static com.buschmais.jqassistant.core.report.api.model.Result.Status.SUCCESS;
-import static com.buschmais.jqassistant.core.report.api.model.Result.Status.WARNING;
 import static com.buschmais.jqassistant.plugin.java.test.assertj.MethodDescriptorCondition.methodDescriptor;
 import static com.buschmais.jqassistant.plugin.java.test.assertj.TypeDescriptorCondition.typeDescriptor;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -133,7 +132,7 @@ public class TestIT extends AbstractSpringIT {
         scanClasses(annotatedClass);
         Result<Concept> result = applyConcept("spring-test:TestClass");
         store.beginTransaction();
-        assertThat(result.getStatus()).isEqualTo(WARNING);
+        assertThat(result.getVerificationResult().isSuccess()).isFalse();
         store.commitTransaction();
     }
 

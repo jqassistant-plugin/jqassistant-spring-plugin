@@ -20,7 +20,6 @@ import org.springframework.ws.test.server.ResponseActions;
 import org.springframework.ws.test.server.ResponseMatcher;
 
 import static com.buschmais.jqassistant.core.report.api.model.Result.Status.SUCCESS;
-import static com.buschmais.jqassistant.core.report.api.model.Result.Status.WARNING;
 import static com.buschmais.jqassistant.plugin.java.test.assertj.MethodDescriptorCondition.methodDescriptor;
 import static com.buschmais.jqassistant.plugin.java.test.assertj.TypeDescriptorCondition.typeDescriptor;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -35,7 +34,7 @@ public class WsIT extends AbstractSpringIT {
 
     private void verify(Class<?> componentType, String conceptId, String expectedLabels) throws RuleException {
         scanClasses(RestController.class);
-        assertThat(applyConcept(conceptId).getStatus()).isEqualTo(WARNING);
+        assertThat(applyConcept(conceptId).getVerificationResult().isSuccess()).isFalse();
         clearConcepts();
         scanClasses(componentType);
         assertThat(applyConcept(conceptId).getStatus()).isEqualTo(SUCCESS);

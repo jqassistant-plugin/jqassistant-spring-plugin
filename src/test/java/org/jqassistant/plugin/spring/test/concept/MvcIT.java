@@ -8,7 +8,6 @@ import org.jqassistant.plugin.spring.test.set.components.service.Service;
 import org.junit.jupiter.api.Test;
 
 import static com.buschmais.jqassistant.core.report.api.model.Result.Status.SUCCESS;
-import static com.buschmais.jqassistant.core.report.api.model.Result.Status.WARNING;
 import static com.buschmais.jqassistant.plugin.java.test.matcher.TypeDescriptorMatcher.typeDescriptor;
 import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.CoreMatchers.hasItem;
@@ -35,7 +34,7 @@ class MvcIT extends AbstractSpringIT {
 
     private void verify(Class<?> componentType, String conceptId, String expectedLabels) throws RuleException {
         scanClasses(Service.class);
-        assertThat(applyConcept(conceptId).getStatus(), equalTo(WARNING));
+        assertThat(applyConcept(conceptId).getVerificationResult().isSuccess(), equalTo(false));
         clearConcepts();
         scanClasses(componentType);
         assertThat(applyConcept(conceptId).getStatus(), equalTo(SUCCESS));
