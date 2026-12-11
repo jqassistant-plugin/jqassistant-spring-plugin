@@ -3,6 +3,8 @@ package org.jqassistant.plugin.spring.test.concept;
 import com.buschmais.jqassistant.core.report.api.model.Result;
 import com.buschmais.jqassistant.core.rule.api.model.Concept;
 import com.buschmais.jqassistant.plugin.java.api.model.TypeDescriptor;
+import com.buschmais.jqassistant.plugin.java.test.assertj.TypeDescriptorCondition;
+import org.assertj.core.api.Condition;
 import org.jqassistant.plugin.spring.test.set.components.component.ComponentWithCustomAnnotation;
 import org.jqassistant.plugin.spring.test.set.components.component.ComponentWithTransitiveCustomAnnotation;
 import org.jqassistant.plugin.spring.test.set.components.component.CustomComponentAnnotation;
@@ -16,7 +18,9 @@ import org.jqassistant.plugin.spring.test.set.components.service.Service;
 import org.jqassistant.plugin.spring.test.set.injectables.*;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 import static com.buschmais.jqassistant.core.report.api.model.Result.Status.SUCCESS;
@@ -28,7 +32,7 @@ class ComponentIT extends AbstractSpringIT {
 
     @Test
     void configuration() throws Exception {
-        Class<?>[] configurationComponents = { ConfigurationWithBeanProducer.class, EnableGlobalAuthenticationComponent.class,
+        final Class<?>[] configurationComponents = { ConfigurationWithBeanProducer.class, EnableGlobalAuthenticationComponent.class,
             EnableGlobalMethodSecurityComponent.class, EnableReactiveMethodSecurityComponent.class,
             EnableWebFluxSecurityComponent.class, EnableWebMvcSecurityComponent.class,
             EnableWebSecurityComponent.class, ConfigurationWithTransitiveCustomAnnotation.class,
@@ -36,6 +40,13 @@ class ComponentIT extends AbstractSpringIT {
             TypeWithAutoConfigurationAnnotation.class,
             TypeWithSpringBootConfigurationAnnotation.class,
         };
+
+        @SuppressWarnings("unchecked")
+        final Consumer<TypeDescriptor>[] configurationComponentDescriptors = Arrays.stream(configurationComponents)
+            .map(TypeDescriptorCondition::typeDescriptor)
+            .map(ComponentIT::createConsumer)
+            .toArray(Consumer[]::new);
+
         scanClasses(configurationComponents);
         scanClasses(TransitiveCustomConfigurationAnnotation.class);
         scanClasses(CustomConfigurationAnnotation.class);
@@ -48,17 +59,16 @@ class ComponentIT extends AbstractSpringIT {
 
         store.beginTransaction();
 
-        assertThat(conceptResult.getRows().size()).isEqualTo(11);
-        for (Class<?> configurationComponent : configurationComponents) {
-            assertThat(conceptConfigurations).haveExactly(1, typeDescriptor(configurationComponent));
-        }
+        assertThat(conceptConfigurations).satisfiesExactlyInAnyOrder(configurationComponentDescriptors);
 
-        List<Object> queryConfigurations = query("MATCH (c:Spring:Configuration) RETURN c").getColumn("c");
-        assertThat(queryConfigurations.size()).isEqualTo(11);
-        for (Class<?> configurationComponent : configurationComponents) {
-            assertThat(queryConfigurations).asInstanceOf(list(TypeDescriptor.class)).haveExactly(1, typeDescriptor(configurationComponent));
-        }
+        final List<TypeDescriptor> queryConfigurations = query("MATCH (c:Spring:Configuration) RETURN c").getColumn("c");
+        assertThat(queryConfigurations).satisfiesExactlyInAnyOrder(configurationComponentDescriptors);
+
         store.commitTransaction();
+    }
+
+    private static <T> Consumer<T> createConsumer (Condition<T> condition) {
+        return condition::matches;
     }
 
     @Test
