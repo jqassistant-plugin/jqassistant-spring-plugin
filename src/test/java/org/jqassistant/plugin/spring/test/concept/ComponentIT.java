@@ -1,5 +1,8 @@
 package org.jqassistant.plugin.spring.test.concept;
 
+import com.buschmais.jqassistant.core.report.api.model.Result;
+import com.buschmais.jqassistant.core.rule.api.model.Concept;
+import com.buschmais.jqassistant.plugin.java.api.model.TypeDescriptor;
 import org.jqassistant.plugin.spring.test.set.components.component.ComponentWithCustomAnnotation;
 import org.jqassistant.plugin.spring.test.set.components.component.ComponentWithTransitiveCustomAnnotation;
 import org.jqassistant.plugin.spring.test.set.components.component.CustomComponentAnnotation;
@@ -14,6 +17,7 @@ import org.jqassistant.plugin.spring.test.set.injectables.*;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static com.buschmais.jqassistant.core.report.api.model.Result.Status.SUCCESS;
 import static com.buschmais.jqassistant.plugin.java.test.matcher.TypeDescriptorMatcher.typeDescriptor;
@@ -29,16 +33,31 @@ class ComponentIT extends AbstractSpringIT {
             EnableGlobalMethodSecurityComponent.class, EnableReactiveMethodSecurityComponent.class,
             EnableWebFluxSecurityComponent.class, EnableWebMvcSecurityComponent.class,
             EnableWebSecurityComponent.class, ConfigurationWithTransitiveCustomAnnotation.class,
-            ConfigurationWithCustomAnnotation.class};
+            ConfigurationWithCustomAnnotation.class,
+            TypeWithAutoConfigurationAnnotation.class,
+            TypeWithSpringBootConfigurationAnnotation.class,
+        };
         scanClasses(configurationComponents);
         scanClasses(TransitiveCustomConfigurationAnnotation.class);
         scanClasses(CustomConfigurationAnnotation.class);
-        assertThat(applyConcept("spring-component:Configuration").getStatus(), equalTo(SUCCESS));
+        final Result<Concept> conceptResult = applyConcept("spring-component:Configuration");
+        assertThat(conceptResult.getStatus(), equalTo(SUCCESS));
+        final List<TypeDescriptor> conceptConfigurations = conceptResult.getRows().stream()
+            .map(row -> row.getColumns().get("Configuration").getValue())
+            .map(TypeDescriptor.class::cast)
+            .collect(Collectors.toList());
+
         store.beginTransaction();
-        List<Object> configurations = query("MATCH (c:Spring:Configuration) RETURN c").getColumn("c");
-        assertThat(configurations.size(), equalTo(9));
+
+        assertThat(conceptResult.getRows().size(), equalTo(11));
         for (Class<?> configurationComponent : configurationComponents) {
-            assertThat(configurations, hasItem(typeDescriptor(configurationComponent)));
+            assertThat(conceptConfigurations, hasItem(typeDescriptor(configurationComponent)));
+        }
+
+        List<Object> queryConfigurations = query("MATCH (c:Spring:Configuration) RETURN c").getColumn("c");
+        assertThat(queryConfigurations.size(), equalTo(11));
+        for (Class<?> configurationComponent : configurationComponents) {
+            assertThat(queryConfigurations, hasItem(typeDescriptor(configurationComponent)));
         }
         store.commitTransaction();
     }
