@@ -90,6 +90,7 @@ class InjectableIT extends AbstractSpringIT {
             ConfigurationWithCustomAnnotation.class, ConfigurationWithTransitiveCustomAnnotation.class,
             CustomConfigurationAnnotation.class, TransitiveCustomConfigurationAnnotation.class,
             TypeWithAutoConfigurationAnnotation.class, TypeWithConfigurationPropertiesAnnotation.class,
+            TypeWithSpringBootConfigurationAnnotation.class,
             JavaxConstraintValidator.class, JakartaConstraintValidator.class,
             SpecializedGenericFilterBean.class,
             SpecializedDelegatingFilterProxy.class,
@@ -100,7 +101,7 @@ class InjectableIT extends AbstractSpringIT {
         assertThat(applyConcept("spring-injection:Injectable").getStatus()).isEqualTo(SUCCESS);
         store.beginTransaction();
         List<TypeDescriptor> injectables = query("MATCH (i:Type:Spring:Injectable) RETURN i").getColumn("i");
-        assertThat(injectables.size()).isEqualTo(37);
+        assertThat(injectables.size()).isEqualTo(38);
         assertThat(injectables).haveExactly(1, typeDescriptor(Application.class));
         assertThat(injectables).haveExactly(1, typeDescriptor(ConfigurationBeanA.class));
         assertThat(injectables).haveExactly(1, typeDescriptor(ConfigurationBeanB.class));
@@ -124,6 +125,7 @@ class InjectableIT extends AbstractSpringIT {
         assertThat(injectables).haveExactly(1, typeDescriptor(ConfigurationWithCustomAnnotation.class));
         assertThat(injectables).haveExactly(1, typeDescriptor(ConfigurationWithTransitiveCustomAnnotation.class));
         assertThat(injectables).haveExactly(1, typeDescriptor(TypeWithAutoConfigurationAnnotation.class));
+        assertThat(injectables).haveExactly(1, typeDescriptor(TypeWithSpringBootConfigurationAnnotation.class));
         assertThat(injectables).haveExactly(1, typeDescriptor(TypeWithConfigurationPropertiesAnnotation.class));
         assertThat(injectables).haveExactly(1, typeDescriptor(javax.validation.ConstraintValidator.class));
         assertThat(injectables).haveExactly(1, typeDescriptor(jakarta.validation.ConstraintValidator.class));
