@@ -102,8 +102,7 @@
         <providesConcept refId="spring-component:Component" />
         <providesConcept refId="spring-component:Configuration"/>
         <providesConcept refId="spring-injection:Injectable"/>
-        <description>Labels all types annotated with "@org.springframework.context.annotation.Configuration" with
-            "Spring", "Configuration", "Component" and "Injectable".
+        <description>Labels all types annotated with "@org.springframework.context.annotation.Configuration" (or known meta-annotated annotations) with "Spring", "Configuration", "Component" and "Injectable".
         </description>
         <cypher><![CDATA[
             MATCH
@@ -113,7 +112,8 @@
                 "org.springframework.context.annotation.Configuration",
                 "org.springframework.boot.autoconfigure.SpringBootApplication",
                 "org.springframework.data.web.config.SpringDataWebConfigurationMixin",
-                "org.springframework.boot.autoconfigure.AutoConfiguration"
+                "org.springframework.boot.autoconfigure.AutoConfiguration",
+                "org.springframework.boot.SpringBootConfiguration"
               ]
               AND NOT configuration:Annotation
             SET
