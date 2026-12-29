@@ -6,6 +6,7 @@
         <includeConstraint refId="spring-transaction:TransactionChangingMethodMustNotBeInvokedFromSameClassOrSubclass"/>
         <includeConstraint refId="spring-transaction:PrivateMethodMustNotBeAnnotatedWithTransactional"/>
         <includeConstraint refId="spring-transaction:AbstractClassOrInterfaceAnnotatedWithTransactional"/>
+        <includeConstraint refId="spring-transaction:AbstractOrInterfaceMethodAnnotatedWithTransactional"/>
     </group>
 
     <constraint id="spring-transaction:TransactionChangingMethodMustNotBeInvokedFromSameClassOrSubclass">
@@ -127,6 +128,34 @@
              type as Type
         ]]></cypher>
         <report primaryColumn="type"/>
+    </constraint>
+
+    <constraint id="spring-transaction:AbstractOrInterfaceMethodAnnotatedWithTransactional">
+        <requiresConcept refId="java:GeneratedType"/>
+        <description>Abstract methods and interface methods should not be annotated with "org.springframework.transaction.annotation.Transactional",
+            "jakarta.transaction.Transactional" or "javax.transaction.Transactional".</description>
+        <cypher><![CDATA[
+           MATCH
+             (artifact:Artifact)-[:CONTAINS]->(type:Java:Type)-[:DECLARES]->(method:Java:Method),
+             (method)-[:ANNOTATED_BY]->(:Java:Annotation)-[:OF_TYPE]->(annotationType:Java:Type)
+           WHERE
+             annotationType.fqn in [
+               "org.springframework.transaction.annotation.Transactional",
+               "jakarta.transaction.Transactional",
+               "javax.transaction.Transactional"
+             ]
+           AND (
+             type:Interface OR
+             (method.abstract IS NOT NULL AND method.abstract)
+           )
+           AND NOT (
+             artifact:Test
+             OR type:Generated
+           )
+           RETURN
+             type as Type, method as Method
+        ]]></cypher>
+        <report primaryColumn="method"/>
     </constraint>
 
     <concept id="spring-transaction:TransactionalMethod">
