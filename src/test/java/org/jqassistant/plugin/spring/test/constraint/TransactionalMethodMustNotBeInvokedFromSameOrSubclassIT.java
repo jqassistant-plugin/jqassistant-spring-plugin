@@ -14,6 +14,7 @@ import com.buschmais.jqassistant.plugin.java.api.model.TypeDescriptor;
 import com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT;
 
 import org.jqassistant.plugin.spring.test.set.transaction.*;
+import org.jqassistant.plugin.spring.test.set.transaction.inconcrete.SpringTransactionalInterface;
 import org.jqassistant.plugin.spring.test.set.transaction.inheritance.generic.*;
 import org.jqassistant.plugin.spring.test.set.transaction.inheritance.simple.*;
 import org.junit.jupiter.api.Test;

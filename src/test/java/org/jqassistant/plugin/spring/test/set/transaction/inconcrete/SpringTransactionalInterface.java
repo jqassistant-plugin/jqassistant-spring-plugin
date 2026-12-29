@@ -1,4 +1,4 @@
-package org.jqassistant.plugin.spring.test.set.transaction;
+package org.jqassistant.plugin.spring.test.set.transaction.inconcrete;
 
 import org.springframework.transaction.annotation.Transactional;
 
