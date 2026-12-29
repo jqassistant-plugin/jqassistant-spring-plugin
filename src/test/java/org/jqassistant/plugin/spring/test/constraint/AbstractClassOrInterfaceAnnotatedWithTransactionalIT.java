@@ -6,9 +6,7 @@ import com.buschmais.jqassistant.core.rule.api.model.Constraint;
 import com.buschmais.jqassistant.plugin.java.api.model.TypeDescriptor;
 import com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT;
 import org.jqassistant.plugin.spring.test.set.transaction.*;
-import org.jqassistant.plugin.spring.test.set.transaction.inconcrete.JtaJakartaTransactionalAbstractClass;
-import org.jqassistant.plugin.spring.test.set.transaction.inconcrete.JtaTransactionalInterface;
-import org.jqassistant.plugin.spring.test.set.transaction.inconcrete.SpringTransactionalInterface;
+import org.jqassistant.plugin.spring.test.set.transaction.inconcrete.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -41,7 +39,9 @@ class AbstractClassOrInterfaceAnnotatedWithTransactionalIT extends AbstractJavaP
     void abstractClassOrInterfaceAnnotatedWithTransactionalNoViolations() throws Exception {
         scanClasses(JtaJakartaTransactionalClass.class, JtaTransactionalClass.class,
             SpringTransactionalClass.class, SpringTransactionalImplementingClass.class,
-            SpringTransactionalSubClass.class);
+            SpringTransactionalSubClass.class,
+            ClassWithAbstractJtaJakartaTransactionalMethod.class, InterfaceWithJtaTransactionalMethod.class,
+            InterfaceWithSpringTransactionalMethod.class);
         final Result<Constraint> constraintResult = validateConstraint("spring-transaction:AbstractClassOrInterfaceAnnotatedWithTransactional");
         assertThat(constraintResult.getStatus()).isEqualTo(SUCCESS);
 
