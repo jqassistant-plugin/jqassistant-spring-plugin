@@ -24,7 +24,7 @@ import static org.assertj.core.api.InstanceOfAssertFactories.type;
 class PrivateMethodMustNotBeAnnotatedWithTransactionalIT extends AbstractJavaPluginIT {
 
     @ParameterizedTest
-    @ValueSource(classes = {JtaTransactionalMethod.class, JtaTransactionalMethod.class,
+    @ValueSource(classes = {JtaJakartaTransactionalMethod.class, JtaTransactionalMethod.class,
         SpringTransactionalMethod.class})
     void privateMethodMustNotBeAnnotatedWithTransactional(Class<?> clazz) throws Exception {
         scanClasses(clazz);
