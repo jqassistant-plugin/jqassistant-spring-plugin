@@ -1,5 +1,6 @@
 package org.jqassistant.plugin.spring.test.set.transaction;
 
+import org.jqassistant.plugin.spring.test.set.transaction.inconcrete.SpringTransactionalInterface;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;

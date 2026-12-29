@@ -7,6 +7,7 @@ import com.buschmais.jqassistant.plugin.java.api.model.MethodDescriptor;
 import com.buschmais.jqassistant.plugin.java.api.model.TypeDescriptor;
 import com.buschmais.jqassistant.plugin.java.test.AbstractJavaPluginIT;
 import org.jqassistant.plugin.spring.test.set.transaction.*;
+import org.jqassistant.plugin.spring.test.set.transaction.inconcrete.SpringTransactionalInterface;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -24,7 +25,7 @@ import static org.assertj.core.api.InstanceOfAssertFactories.type;
 class PrivateMethodMustNotBeAnnotatedWithTransactionalIT extends AbstractJavaPluginIT {
 
     @ParameterizedTest
-    @ValueSource(classes = {JtaTransactionalMethod.class, JtaTransactionalMethod.class,
+    @ValueSource(classes = {JtaJakartaTransactionalMethod.class, JtaTransactionalMethod.class,
         SpringTransactionalMethod.class})
     void privateMethodMustNotBeAnnotatedWithTransactional(Class<?> clazz) throws Exception {
         scanClasses(clazz);
